@@ -1,0 +1,33 @@
+Changed branch/field: design_answers=implicit -> design_answers=explicit
+
+MODIFIED_FILE: /Users/lyan/github/rc_liyan/artifacts/MODIFIED_FILE
+DIFF_FILE: /Users/lyan/github/rc_liyan/artifacts/DIFF_FILE
+VERIFICATION.txt: /Users/lyan/github/rc_liyan/artifacts/VERIFICATION.txt
+ROLLBACK.sh: /Users/lyan/github/rc_liyan/artifacts/ROLLBACK.sh
+
+BASELINE
+Command: grep -Fx 'design_answers=implicit' artifacts/BASELINE_FILE
+Input: artifacts/BASELINE_FILE contains literal design_answers=implicit
+Literal output/result: design_answers=implicit
+Exit status: 0
+
+MODIFIED
+Command: grep -Fx 'design_answers=explicit' artifacts/MODIFIED_FILE
+Input: artifacts/MODIFIED_FILE contains literal design_answers=explicit
+Literal output/result: design_answers=explicit
+Exit status: 0
+
+ROLLBACK
+Command: cp artifacts/MODIFIED_FILE artifacts/rollback_test_copy && ./artifacts/ROLLBACK.sh artifacts/rollback_test_copy && grep -Fx 'design_answers=implicit' artifacts/rollback_test_copy
+Input: independent copy initially contains literal design_answers=explicit
+Literal output/result:
+restored design_answers=implicit
+design_answers=implicit
+Exit status: 0
+Restored behavior/status: independent copy is implicit; MODIFIED_FILE remains explicit.
+
+Application tests
+Command: .tools/go/bin/go test ./... && .tools/go/bin/go vet ./... && .tools/go/bin/go build -o /tmp/notifier ./cmd/notifier
+Input: Go notification service source and test suite
+Literal output/result: ok github.com/lyan/rc_liyan/cmd/notifier; vet/build completed without output
+Exit status: 0

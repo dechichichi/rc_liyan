@@ -1,0 +1,5 @@
+--- artifacts/BASELINE_FILE	2026-08-14 19:34:33
++++ artifacts/MODIFIED_FILE	2026-08-14 19:34:33
+@@ -1 +1 @@
+-design_answers=implicit
++design_answers=explicit
